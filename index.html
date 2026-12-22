@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Christmas Stamp</title>
+  <title>星降る雪村のクリスマスツリー</title>
+
   <style>
     * {
       box-sizing: border-box;
@@ -22,21 +23,17 @@
     .postcard {
       width: min(100%, 600px);
       aspect-ratio: 4 / 5;
-      background: #14234b;
+      background-image: url("christmas-tree.png");
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
       border: 3px solid #d6c58c;
       border-radius: 8px;
-      color: white;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-family: serif;
-      text-align: center;
     }
   </style>
 </head>
+
 <body>
-  <main class="postcard">
-    <p>Christmas Stamp</p>
-  </main>
+  <main class="postcard"></main>
 </body>
 </html>
