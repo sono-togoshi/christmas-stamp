@@ -72,7 +72,7 @@ body {
                requestedStep <= 4
                ? requestedStep : 4;
 
-  // 各段階で画像の表示を切り替える
+  // 各画像を取得
   const ornaments = document.querySelector(
     'img[src="ornaments.png"]'
   );
@@ -85,8 +85,9 @@ body {
     'img[src="presents.png"]'
   );
 
-  ornaments.hidden = step < 2;
-  illumination.hidden = step < 3;
+  // 表示する順番を変更
+  illumination.hidden = step < 2;
+  ornaments.hidden = step < 3;
   presents.hidden = step < 4;
 </script>
 </body>
