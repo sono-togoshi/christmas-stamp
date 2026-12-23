@@ -7,40 +7,51 @@
   <title>星降る雪村のクリスマスツリー</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+* {
+  box-sizing: border-box;
+}
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: #101d43;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 12px;
-    }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #101d43;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+}
 
-    .postcard {
-      position: relative;
-      width: min(100%, 600px);
-      aspect-ratio: 4 / 5;
-      background-image: url("christmas-tree.png");
-      background-size: 100% 100%;
-      background-position: center;
-      background-repeat: no-repeat;
-      border: 3px solid #d6c58c;
-      border-radius: 8px;
-      overflow: hidden;
-    }
+.postcard {
+  position: relative;
+  width: min(100%, 600px);
+  aspect-ratio: 4 / 5;
+  background-image: url("christmas-tree.png");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 3px solid #d6c58c;
+  border-radius: 8px;
+  overflow: hidden;
+}
 
-.presents {
-  width: 120%;
+/* オーナメントとイルミネーション */
+.overlay {
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  width: 75%;
   height: auto;
+  object-fit: contain;
+}
+
+/* プレゼントとメッセージ */
+.overlay.presents {
   top: -10%;
   left: -10%;
+  width: 120%;
+  height: auto;
+  object-fit: contain;
 }
-    
   </style>
 </head>
 
