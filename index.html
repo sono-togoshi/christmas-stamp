@@ -61,8 +61,7 @@ body {
     <img src="illumination.png" class="overlay" alt="イルミネーション">
     <img src="presents.png" class="overlay presents" alt="プレゼントとメリークリスマス">
   </main>
- <script>
-  // QRコードから段階を読み取る
+<script>
   const params = new URLSearchParams(window.location.search);
   const requestedStep = Number(params.get("step"));
 
@@ -71,21 +70,8 @@ body {
                requestedStep <= 4
                ? requestedStep : 1;
 
-  // 前回の進行状況を読み込む
-  const savedStep = Number(
-    localStorage.getItem("christmas-stamp-progress")
-  ) || 0;
+  const KEY = "christmas-stamp-progress";
 
-  // 今回の段階と前回の段階を比較
-  const currentStep = Math.max(savedStep, step);
-
-  // 進行状況を保存
-  localStorage.setItem(
-    "christmas-stamp-progress",
-    currentStep
-  );
-
-  // 画像を取得
   const ornaments = document.querySelector(
     'img[src="ornaments.png"]'
   );
@@ -98,10 +84,28 @@ body {
     'img[src="presents.png"]'
   );
 
-  // 進行状況に応じて表示
-  illumination.hidden = currentStep < 2;
-  ornaments.hidden = currentStep < 3;
-  presents.hidden = currentStep < 4;
+  function updatePostcard(currentStep) {
+    illumination.hidden = currentStep < 2;
+    ornaments.hidden = currentStep < 3;
+    presents.hidden = currentStep < 4;
+  }
+
+  // 現在の進行状況を読み込む
+  const savedStep = Number(localStorage.getItem(KEY)) || 0;
+  const currentStep = Math.max(savedStep, step);
+
+  // 進行状況を保存
+  localStorage.setItem(KEY, currentStep);
+
+  // 絵葉書を更新
+  updatePostcard(currentStep);
+
+  // 別のタブで進行状況が変わったら表示も更新
+  window.addEventListener("storage", function(event) {
+    if (event.key === KEY) {
+      updatePostcard(Number(event.newValue) || 0);
+    }
+  });
 </script>
 </body>
 </html>
