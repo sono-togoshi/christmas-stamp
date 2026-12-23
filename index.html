@@ -72,6 +72,13 @@ body {
 
   const KEY = "christmas-stamp-progress";
 
+    if (params.get("reset") === "1") {
+    localStorage.removeItem("christmas-stamp-progress");
+    window.location.replace(
+      window.location.pathname + "?step=1"
+    );
+  }
+
   const ornaments = document.querySelector(
     'img[src="ornaments.png"]'
   );
