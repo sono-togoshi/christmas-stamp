@@ -61,18 +61,31 @@ body {
     <img src="illumination.png" class="overlay" alt="イルミネーション">
     <img src="presents.png" class="overlay presents" alt="プレゼントとメリークリスマス">
   </main>
-  <script>
-  // URLから段階を読み取る
+ <script>
+  // QRコードから段階を読み取る
   const params = new URLSearchParams(window.location.search);
   const requestedStep = Number(params.get("step"));
 
-  // 1～4以外なら完成形を表示
   const step = Number.isInteger(requestedStep) &&
                requestedStep >= 1 &&
                requestedStep <= 4
-               ? requestedStep : 4;
+               ? requestedStep : 1;
 
-  // 各画像を取得
+  // 前回の進行状況を読み込む
+  const savedStep = Number(
+    localStorage.getItem("christmas-stamp-progress")
+  ) || 0;
+
+  // 今回の段階と前回の段階を比較
+  const currentStep = Math.max(savedStep, step);
+
+  // 進行状況を保存
+  localStorage.setItem(
+    "christmas-stamp-progress",
+    currentStep
+  );
+
+  // 画像を取得
   const ornaments = document.querySelector(
     'img[src="ornaments.png"]'
   );
@@ -85,10 +98,10 @@ body {
     'img[src="presents.png"]'
   );
 
-  // 表示する順番を変更
-  illumination.hidden = step < 2;
-  ornaments.hidden = step < 3;
-  presents.hidden = step < 4;
+  // 進行状況に応じて表示
+  illumination.hidden = currentStep < 2;
+  ornaments.hidden = currentStep < 3;
+  presents.hidden = currentStep < 4;
 </script>
 </body>
 </html>
