@@ -61,6 +61,34 @@ body {
     <img src="illumination.png" class="overlay" alt="イルミネーション">
     <img src="presents.png" class="overlay presents" alt="プレゼントとメリークリスマス">
   </main>
+  <script>
+  // URLから段階を読み取る
+  const params = new URLSearchParams(window.location.search);
+  const requestedStep = Number(params.get("step"));
+
+  // 1～4以外なら完成形を表示
+  const step = Number.isInteger(requestedStep) &&
+               requestedStep >= 1 &&
+               requestedStep <= 4
+               ? requestedStep : 4;
+
+  // 各段階で画像の表示を切り替える
+  const ornaments = document.querySelector(
+    'img[src="ornaments.png"]'
+  );
+
+  const illumination = document.querySelector(
+    'img[src="illumination.png"]'
+  );
+
+  const presents = document.querySelector(
+    'img[src="presents.png"]'
+  );
+
+  ornaments.hidden = step < 2;
+  illumination.hidden = step < 3;
+  presents.hidden = step < 4;
+</script>
 </body>
 </html>
 
