@@ -137,6 +137,121 @@ body {
     }
   });
 </script>
+
+<button id="musicButton" style="
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 1000;
+  padding: 8px 14px;
+  border: 1px solid #d8c8a8;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.85);
+  color: #755b36;
+  font-size: 14px;
+  cursor: pointer;
+">♫ おんがく</button>
+
+<script>
+(() => {
+  const button = document.getElementById("musicButton");
+
+  let audioContext = null;
+  let playing = false;
+  let timer = null;
+  let activeNodes = [];
+
+  // Jingle Bells（高音・低音なし）
+  const melody = [
+    76,76,76, 76,76,76,
+    76,79,72,74,76,
+    77,77,77,77,77,76,76,
+    76,76,74,74,76,74,79
+  ];
+
+  const beat = 0.34;
+
+  function playBell(note, startTime) {
+    const frequency = 440 * Math.pow(2, (note - 69) / 12);
+    const partials = [
+      { ratio: 1, volume: 0.75 },
+      { ratio: 2, volume: 0.18 },
+      { ratio: 3, volume: 0.06 }
+    ];
+
+    const gain = audioContext.createGain();
+    gain.connect(audioContext.destination);
+
+    partials.forEach(partial => {
+      const oscillator = audioContext.createOscillator();
+      const partialGain = audioContext.createGain();
+
+      oscillator.type = "sine";
+      oscillator.frequency.value = frequency * partial.ratio;
+
+      partialGain.gain.value = partial.volume;
+      oscillator.connect(partialGain);
+      partialGain.connect(gain);
+
+      oscillator.start(startTime);
+      oscillator.stop(startTime + beat * 0.9);
+
+      activeNodes.push(oscillator);
+    });
+
+    gain.gain.setValueAtTime(0, startTime);
+    gain.gain.linearRampToValueAtTime(0.10, startTime + 0.015);
+    gain.gain.exponentialRampToValueAtTime(
+      0.001, startTime + beat * 0.85
+    );
+  }
+
+  function stop() {
+    playing = false;
+    clearTimeout(timer);
+
+    activeNodes.forEach(node => {
+      try { node.stop(); } catch (e) {}
+    });
+
+    activeNodes = [];
+    button.textContent = "♫ おんがく";
+  }
+
+  async function start() {
+    if (!audioContext) {
+      audioContext = new (
+        window.AudioContext || window.webkitAudioContext
+      )();
+    }
+
+    await audioContext.resume();
+
+    stop();
+    playing = true;
+    button.textContent = "♫ おんがく停止";
+
+    const startTime = audioContext.currentTime + 0.1;
+
+    melody.forEach((note, index) => {
+      playBell(note, startTime + index * beat);
+    });
+
+    timer = setTimeout(() => {
+      if (playing) stop();
+    }, melody.length * beat * 1000 + 500);
+  }
+
+  button.addEventListener("click", () => {
+    if (playing) {
+      stop();
+    } else {
+      start();
+    }
+  });
+})();
+</script>
+  
 </body>
 </html>
 
