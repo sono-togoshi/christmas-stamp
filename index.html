@@ -113,6 +113,20 @@ body {
       updatePostcard(Number(event.newValue) || 0);
     }
   });
+
+  // 別のタブから戻ってきたときも最新状態に更新
+  window.addEventListener("pageshow", function() {
+    const latestStep = Number(localStorage.getItem(KEY)) || 1;
+    updatePostcard(latestStep);
+  });
+
+  // タブが再び表示されたときも最新状態に更新
+  document.addEventListener("visibilitychange", function() {
+    if (!document.hidden) {
+      const latestStep = Number(localStorage.getItem(KEY)) || 1;
+      updatePostcard(latestStep);
+    }
+  });
 </script>
 </body>
 </html>
