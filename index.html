@@ -237,10 +237,9 @@ body {
       playBell(note, startTime + index * beat);
     });
 
-    timer = setTimeout(() => {
-      if (playing) stop();
-    }, melody.length * beat * 1000 + 500);
-  }
+timer = setTimeout(() => {
+  if (playing) start();
+}, melody.length * beat * 1000 + 500);
 
   button.addEventListener("click", () => {
     if (playing) {
